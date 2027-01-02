@@ -6,6 +6,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=(a,b,v)=>{v=clamp((v-a)/(b
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IC=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,ARR=IC('M5 12h14m-6-6 6 6-6 6');
 const COLF={titan:'linear-gradient(135deg,#e3e5e8,#83878e)',grafit:'linear-gradient(135deg,#5b606a,#24272c)',zlato:'linear-gradient(135deg,#f0c695,#9a6233)',cheren:'#0b0b0d'},COLL={izgrev:['#ff5a2a','#ffb43c'],ezero:['#1c56d8','#5fc2ff'],bor:['#0f5a44','#7fc79a'],opusheno:['#565c66','#aab0b8']};
+{const u=new URL(location.href),w=u.searchParams.get('lang');if(w==='en'||w==='bg'){store.set('lang',w);u.searchParams.delete('lang');history.replaceState(null,'',u)}}   // ?lang=en отваря направо английския
 let lang=store.get('lang')==='en'?'en':'bg',t=TXT[lang],E=null,S=-1,cur={id:'serpentina',f:'titan',l:'ezero',e:''},worn='serpentina',tint='izgrev',apart=false,view='bag',code=store.get('code')===CODE?CODE:'',msg='';
 let bag=(store.get('bag')||[]).filter(b=>ITEMS[b.id]&&COLF[b.f]&&COLL[b.l]&&b.q>0);
 const eur=n=>{n=n%1?n.toFixed(2):String(n);return lang==='en'?'€'+n:n.replace('.',',')+'\u00a0€'},nm=id=>NAMES[id][lang==='en'?1:0],two=(el,a)=>el.innerHTML=a.map(s=>`<span class="ln">${s}</span>`).join(' ');
